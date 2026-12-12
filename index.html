@@ -1,1 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بسمه العطوي | BASMAH Altaw</title>
+<meta name="description" content="Portfolio of BASMAH Altaw, web developer. معرض أعمال بسمه العطوي، مطوّرة مواقع ويب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F2F5F6;
+    --ink: #1E3340;
+    --muted: #5B7080;
+    --accent: #2B6B77;
+    --line: #D5DEE3;
+    --tint: #E4ECEF;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  .top { display: flex; justify-content: flex-end; padding: 1.25rem 0; }
+  .lang-btn {
+    font: inherit; font-size: .95rem;
+    color: var(--accent); background: transparent;
+    border: 1px solid var(--accent); border-radius: 999px;
+    padding: .25rem 1rem; cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .lang-btn:hover { background: var(--accent); color: #fff; }
+
+  a { color: var(--accent); text-underline-offset: .2em; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* Hero: the name leads in whichever language is active */
+  .hero { padding: 4.5rem 0 3.5rem; }
+  .name { margin: 0; font-weight: 600; line-height: 1.15; display: flex; flex-direction: column; }
+  .name span { display: block; }
+  html[lang="ar"] .name .ar { font-size: clamp(3.2rem, 14vw, 5.6rem); order: 1; }
+  html[lang="ar"] .name .en { font-size: 1.15rem; font-weight: 400; color: var(--muted); order: 2; margin-top: .75rem; }
+  html[lang="en"] .name .en { font-size: clamp(2.6rem, 11vw, 4.8rem); order: 1; letter-spacing: -.01em; }
+  html[lang="en"] .name .ar { font-size: 1.3rem; font-weight: 400; color: var(--muted); order: 2; margin-top: .75rem; }
+  .tagline { margin: 2rem 0 0; max-width: 30rem; font-size: 1.2rem; color: var(--ink); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .name .ar, .name .en { animation: settle .8s ease-out both; }
+    @keyframes settle { from { opacity: 0; transform: translateY(.6rem); } to { opacity: 1; transform: none; } }
+  }
+
+  section { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 1.5rem; font-size: 1.5rem; font-weight: 600; }
+
+  .projects { list-style: none; margin: 0; padding: 0; }
+  .projects li { padding: 0 0 2rem; }
+  .projects li + li { padding-top: 2rem; border-top: 1px solid var(--line); }
+  .projects li:last-child { padding-bottom: 0; }
+  .projects h3 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+  .projects p { margin: .5rem 0 0; max-width: 34rem; }
+  .projects .stack { color: var(--muted); font-size: .95rem; }
+  .links { display: flex; gap: 1.5rem; margin-top: .9rem; font-weight: 500; }
+
+  .skills { margin: 0; max-width: 34rem; }
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <button class="lang-btn" id="lang" type="button" data-ar="English" data-en="العربية">English</button>
+  </div>
+
+  <header class="hero">
+    <h1 class="name">
+      <span class="ar" lang="ar">بسمه العطوي</span>
+      <span class="en" lang="en">BASMAH Altaw</span>
+    </h1>
+    <p class="tagline" data-ar="مطوّرة مواقع ويب. أبني مواقع عربية بتصميم نظيف وسهلة الاستخدام."
+       data-en="Web developer building clean, easy-to-use websites, including Arabic ones.">مطوّرة مواقع ويب. أبني مواقع عربية بتصميم نظيف وسهلة الاستخدام.</p>
+  </header>
+
+  <main>
+    <section id="projects">
+      <h2 data-ar="المشاريع" data-en="Projects">المشاريع</h2>
+      <ul class="projects">
+        <li>
+          <h3>ESHWA NEWS</h3>
+          <p data-ar="موقع أخبار عربي بتصميم عصري. الأخبار تنعرض حسب التصنيف، ولوحة تحكم لإضافتها بعد تسجيل دخول الأدمن."
+             data-en="An Arabic news website. Stories are grouped by category, and an admin signs in to add them from a control panel.">موقع أخبار عربي بتصميم عصري. الأخبار تنعرض حسب التصنيف، ولوحة تحكم لإضافتها بعد تسجيل دخول الأدمن.</p>
+          <p class="stack">HTML, CSS, JavaScript, Firebase Auth, Firestore</p>
+          <div class="links">
+            <!-- عدّل الرابطين التاليين لروابط موقعك ومستودعك -->
+            <a href="https://basmh55.github.io/" data-ar="عرض الموقع" data-en="View site">عرض الموقع</a>
+            <a href="https://github.com/basmh55" data-ar="الكود على GitHub" data-en="Code on GitHub">الكود على GitHub</a>
+          </div>
+        </li>
+        <li>
+          <h3>RLVEX</h3>
+          <p data-ar="موقع ألعاب يبدأ بلعبة XO، وأشتغل على تحويله للعب أونلاين بين جوالات مختلفة."
+             data-en="A games website that starts with XO. I’m building online multiplayer so people can play across different phones.">موقع ألعاب يبدأ بلعبة XO، وأشتغل على تحويله للعب أونلاين بين جوالات مختلفة.</p>
+          <p class="stack">HTML, CSS, JavaScript</p>
+          <div class="links">
+            <a href="https://basmh55.github.io/RLVEX" data-ar="عرض الموقع" data-en="View site">عرض الموقع</a>
+            <a href="https://github.com/basmh55/RLVEX" data-ar="الكود على GitHub" data-en="Code on GitHub">الكود على GitHub</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2 data-ar="المهارات" data-en="Skills">المهارات</h2>
+      <p class="skills" dir="ltr">HTML, CSS, JavaScript, Firebase (Authentication, Firestore), GitHub and GitHub Pages</p>
+    </section>
+
+    <section id="contact">
+      <h2 data-ar="التواصل" data-en="Contact">التواصل</h2>
+      <p data-ar="شوفوا شغلي كامل على GitHub:" data-en="See all my work on GitHub:">شوفوا شغلي كامل على GitHub:</p>
+      <p><a href="https://github.com/basmh55">github.com/basmh55</a></p>
+    </section>
+  </main>
+
+  <footer>© 2026 BASMAH Altaw</footer>
+</div>
+
+<script>
+  var btn = document.getElementById('lang');
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-' + l);
+    });
+    btn.setAttribute('lang', l === 'ar' ? 'en' : 'ar');
+    document.title = 'بسمه العطوي | BASMAH Altaw';
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  btn.addEventListener('click', function () {
+    setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'ar');
+</script>
+</body>
+</html>
 
